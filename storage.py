@@ -4,7 +4,7 @@ Handles OHLCV data persistence and retrieval.
 """
 
 import sqlite3
-from datetime import datetime
+from datetime import datetime, timezone
 from typing import Optional, List, Dict, Any
 from pathlib import Path
 
@@ -68,7 +68,7 @@ class MarketDataStorage:
             raise ValueError("Data must be a list of dictionaries")
 
         inserted = 0
-        now = datetime.utcnow().isoformat()
+        now = datetime.now(timezone.utc).isoformat()
 
         try:
             with sqlite3.connect(self.db_path) as conn:

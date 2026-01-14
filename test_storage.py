@@ -6,6 +6,7 @@ Tests database operations, data validation, and duplicate handling.
 import pytest
 import sqlite3
 import tempfile
+import os
 from pathlib import Path
 
 from storage import MarketDataStorage, StorageError
@@ -14,11 +15,17 @@ from storage import MarketDataStorage, StorageError
 @pytest.fixture
 def temp_db():
     """Create a temporary database for testing."""
-    with tempfile.NamedTemporaryFile(delete=False, suffix=".db") as f:
-        db_path = f.name
+    # Create temp directory that we can control
+    temp_dir = tempfile.mkdtemp()
+    db_path = os.path.join(temp_dir, "test.db")
     yield db_path
     # Cleanup
-    Path(db_path).unlink(missing_ok=True)
+    try:
+        if os.path.exists(db_path):
+            os.remove(db_path)
+        os.rmdir(temp_dir)
+    except:
+        pass
 
 
 @pytest.fixture

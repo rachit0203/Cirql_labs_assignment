@@ -3,7 +3,7 @@ Data fetcher using yfinance.
 Handles retrieval and validation of OHLCV data from Yahoo Finance.
 """
 
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from typing import List, Dict, Any, Optional
 import yfinance as yf
 

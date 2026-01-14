@@ -6,7 +6,7 @@ Exposes endpoints for fetching, storing, and retrieving stock market data.
 from fastapi import FastAPI, HTTPException, Query
 from pydantic import BaseModel
 from typing import List, Dict, Any, Optional
-from datetime import datetime
+from datetime import datetime, timezone
 
 from config import Config
 from fetcher import MarketDataFetcher, FetcherError
@@ -65,7 +65,7 @@ storage = MarketDataStorage()
 @app.get("/health", tags=["Health"])
 async def health_check():
     """Health check endpoint."""
-    return {"status": "ok", "timestamp": datetime.utcnow().isoformat()}
+    return {"status": "ok", "timestamp": datetime.now(timezone.utc).isoformat()}
 
 
 @app.post("/fetch", response_model=FetchResponse, tags=["Operations"])
